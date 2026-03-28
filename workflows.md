@@ -11,7 +11,7 @@ Step 1: Verify connection
   → get_resolve_status
 
 Step 2: Import footage
-  → import_media { "file_paths": ["/path/to/clip1.mp4", "/path/to/clip2.mp4"] }
+  → import_media { "file_paths": ["C:\\footage\\clip1.mp4", "C:\\footage\\clip2.mp4"] }
 
 Step 3: Check media pool
   → get_media_pool
@@ -41,7 +41,7 @@ Step 9: Add markers for review
   → add_marker { "frame": 500, "color": "Red", "name": "Fix audio" }
 
 Step 10: Render
-  → set_render_settings { "settings": { "TargetDir": "/path/to/output", "CustomName": "v1", "SelectAllFrames": true } }
+  → set_render_settings { "settings": { "TargetDir": "C:\\output", "CustomName": "v1", "SelectAllFrames": true } }
   → set_render_format { "format": "MP4", "codec": "H265" }
   → add_render_job
   → start_rendering
@@ -61,7 +61,7 @@ Step 2: Inspect the node graph
 Step 3: Apply a LUT to node 1
   → set_lut {
       "track_type": "video", "track_index": 1, "clip_index": 0,
-      "node_index": 1, "lut_path": "/path/to/LUTs/cinematic_look.cube"
+      "node_index": 1, "lut_path": "C:\\LUTs\\cinematic_look.cube"
     }
 
 Step 4: Fine-tune with CDL on the same node
@@ -92,7 +92,7 @@ Step 7: Grab a still for reference
 Alternative — apply from a DRX file:
   → apply_grade_from_drx {
       "track_type": "video", "track_index": 1, "clip_index": 0,
-      "drx_path": "/path/to/grades/my_look.drx", "grade_mode": 0
+      "drx_path": "C:\\grades\\my_look.drx", "grade_mode": 0
     }
 ```
 
@@ -111,12 +111,12 @@ Step 3: Load an existing project
   → load_project { "project_name": "Client Video 2026" }
 
 Step 4: Export project as .drp
-  → export_project { "project_name": "Client Video 2026", "file_path": "/path/to/exports/client_2026.drp" }
+  → export_project { "project_name": "Client Video 2026", "file_path": "C:\\exports\\client_2026.drp" }
 
 Step 5: Full archive with media
   → archive_project {
       "project_name": "Client Video 2026",
-      "file_path": "/path/to/archives/client_2026.dra",
+      "file_path": "C:\\archives\\client_2026.dra",
       "archive_src_media": true,
       "archive_render_cache": true,
       "archive_proxy_media": false
@@ -151,13 +151,13 @@ Step 4: Export comp for reuse
   → export_fusion_comp_from_clip {
       "track_type": "video", "track_index": 1, "clip_index": 0,
       "comp_name": "Title Animation",
-      "file_path": "/path/to/comps/title_anim.setting"
+      "file_path": "C:\\comps\\title_anim.setting"
     }
 
 Step 5: Import comp to another clip
   → import_fusion_comp_to_clip {
       "track_type": "video", "track_index": 1, "clip_index": 3,
-      "file_path": "/path/to/comps/title_anim.setting"
+      "file_path": "C:\\comps\\title_anim.setting"
     }
 ```
 
@@ -173,7 +173,7 @@ Step 2: Auto-create subtitle track
   → create_subtitles_from_audio { "model_size": "small", "language": "en" }
 
 Alternative — transcribe a standalone file:
-  → transcribe_file { "file_path": "/path/to/narration.wav", "model_size": "small" }
+  → transcribe_file { "file_path": "C:\\audio\\narration.wav", "model_size": "small" }
 ```
 
 ## Workflow 6: Voice Isolation
@@ -186,14 +186,14 @@ Step 1: Isolate from timeline audio
   Returns: paths to vocals.wav and no_vocals.wav
 
 Step 2: Import isolated vocals back
-  → import_media { "file_paths": ["/path/to/vocals.wav"] }
+  → import_media { "file_paths": ["C:\\..\\vocals.wav"] }
 
 Step 3: Add to a new audio track
   → add_track { "track_type": "audio" }
   → append_to_timeline { "clip_names": ["vocals.wav"] }
 
 Alternative — isolate from any file:
-  → voice_isolate { "file_path": "/path/to/interview.wav", "stems": "vocals" }
+  → voice_isolate { "file_path": "C:\\audio\\interview.wav", "stems": "vocals" }
 ```
 
 ## Workflow 7: Background Removal
@@ -202,11 +202,11 @@ Alternative — isolate from any file:
 
 ```
 For a single image:
-  → remove_background { "file_path": "/path/to/photo.jpg", "model": "birefnet-general" }
+  → remove_background { "file_path": "C:\\images\\photo.jpg", "model": "birefnet-general" }
 
 For video (~1-2s per frame on CPU):
   → remove_background_video {
-      "file_path": "/path/to/talker.mp4",
+      "file_path": "C:\\footage\\talker.mp4",
       "model": "birefnet-general",
       "output_format": "matte_video"
     }
@@ -260,7 +260,7 @@ Step 3: Apply a preset
   → apply_fairlight_preset { "preset_name": "Dialogue Enhance" }
 
 Step 4: Insert audio at playhead
-  → insert_audio_at_playhead { "media_path": "/path/to/sfx.wav" }
+  → insert_audio_at_playhead { "media_path": "C:\\audio\\sfx.wav" }
 ```
 
 ## Workflow 10: Quick Export & Render Presets
@@ -270,7 +270,7 @@ Step 4: Insert audio at playhead
 ```
 Quick Export:
   → get_quick_export_presets
-  → quick_export { "preset_name": "H.265 Master", "params": { "TargetDir": "/path/to/output" } }
+  → quick_export { "preset_name": "H.265 Master", "params": { "TargetDir": "C:\\output" } }
 
 Render Presets:
   → render_preset { "action": "list" }
@@ -289,19 +289,19 @@ Save current settings as preset:
 
 ```
 Export as FCPXML (for Final Cut Pro):
-  → export_timeline { "file_name": "/path/to/edit.fcpxml", "export_type": "FCPXML_1_10" }
+  → export_timeline { "file_name": "C:\\exports\\edit.fcpxml", "export_type": "FCPXML_1_10" }
 
 Export as AAF (for Pro Tools / Avid):
-  → export_timeline { "file_name": "/path/to/edit.aaf", "export_type": "AAF", "export_subtype": "EXPORT_AAF_NEW" }
+  → export_timeline { "file_name": "C:\\exports\\edit.aaf", "export_type": "AAF", "export_subtype": "EXPORT_AAF_NEW" }
 
 Export as EDL:
-  → export_timeline { "file_name": "/path/to/edit.edl", "export_type": "EDL", "export_subtype": "EXPORT_CDL" }
+  → export_timeline { "file_name": "C:\\exports\\edit.edl", "export_type": "EDL", "export_subtype": "EXPORT_CDL" }
 
 Export as OTIO:
-  → export_timeline { "file_name": "/path/to/edit.otio", "export_type": "OTIO" }
+  → export_timeline { "file_name": "C:\\exports\\edit.otio", "export_type": "OTIO" }
 
 Import from file:
-  → import_timeline_from_file { "file_path": "/path/to/external.fcpxml" }
+  → import_timeline_from_file { "file_path": "C:\\imports\\external.fcpxml" }
 ```
 
 ## Workflow 12: File-Based Video Edit (Video Editor MCP)
@@ -405,7 +405,7 @@ Step 1: Extract and process audio (Video Editor)
   → generate_speech { "text": "New intro...", "output": "/path/to/narration.mp3", "voiceID": "..." }
 
 Step 2: Import into Resolve
-  → import_media { "file_paths": ["/path/to/footage.mp4", "/path/to/narration.mp3"] }
+  → import_media { "file_paths": ["C:\\path\\to\\footage.mp4", "C:\\path\\to\\narration.mp3"] }
 
 Step 3: Build timeline + color grade
   → create_timeline { "name": "Final Cut" }
@@ -415,4 +415,167 @@ Step 3: Build timeline + color grade
 
 Step 4: Render
   → quick_export { "preset_name": "H.265 Master" }
+```
+
+## Workflow 17: Generate Asset → DaVinci Resolve Timeline
+
+**Scenario**: User needs a visual asset (background, overlay, graphic) generated and placed on the timeline.
+
+This is the primary cross-MCP workflow. It chains Image Gen → DaVinci Resolve.
+
+```
+Step 1: Generate the image (Image Gen MCP — mcp-image-gen)
+  → generate_image {
+      "prompt": "dark cyberpunk city skyline at night, neon lights, cinematic",
+      "output": "/home/viani/work/generated-assets/cyberpunk-bg.png",
+      "model": "sdxl-turbo"
+    }
+  Returns: { "output": "/home/viani/work/generated-assets/cyberpunk-bg.png", "time_seconds": 28.5, ... }
+
+Step 2: Verify Resolve connection (DaVinci Resolve MCP)
+  → get_resolve_status
+  → get_timeline_info
+
+Step 3: Import the generated image into Resolve media pool
+  Note: Convert WSL path → Windows UNC path for Resolve
+  → import_media {
+      "file_paths": ["\\\\wsl$\\Ubuntu\\home\\viani\\work\\generated-assets\\cyberpunk-bg.png"]
+    }
+
+Step 4: Add to timeline
+  Option A — Append to end:
+    → append_to_timeline { "clip_name": "cyberpunk-bg.png" }
+
+  Option B — Insert at specific position (e.g., on track 2 as overlay):
+    → insert_to_timeline {
+        "clip_name": "cyberpunk-bg.png",
+        "track_index": 2,
+        "record_frame": 150
+      }
+
+Step 5: Adjust properties (optional — scale to fit, set opacity for overlay)
+  → set_clip_properties {
+      "track_type": "video", "track_index": 2, "clip_index": 0,
+      "properties": { "Scaling": 2, "Opacity": 70 }
+    }
+
+Step 6: Add marker noting it's a generated asset (optional)
+  → add_marker { "frame": 150, "color": "Purple", "name": "AI-generated background" }
+```
+
+## Workflow 18: Generate Asset → Video Editor Overlay
+
+**Scenario**: Generate an image and composite it onto a video file (no Resolve needed).
+
+```
+Step 1: Generate the image (Image Gen MCP)
+  → generate_image {
+      "prompt": "subscribe button, glossy red, 3D style, transparent background",
+      "output": "/home/viani/work/generated-assets/subscribe-btn.png",
+      "model": "sdxl-turbo"
+    }
+
+Step 2: Overlay onto video (Video Editor MCP)
+  → add_image_overlay {
+      "input": "/path/to/video.mp4",
+      "output": "/path/to/video-with-overlay.mp4",
+      "image": "/home/viani/work/generated-assets/subscribe-btn.png",
+      "position": "bottom-right",
+      "scale": 0.3,
+      "startTime": 10.0,
+      "duration": 5.0,
+      "opacity": 0.9
+    }
+```
+
+## Workflow 19: Batch Asset Generation for Reel
+
+**Scenario**: Generate multiple assets for different sections of a reel, import all into Resolve.
+
+```
+Step 1: Generate assets (Image Gen MCP — call sequentially)
+  → generate_image {
+      "prompt": "abstract gradient background, warm sunset colors, smooth",
+      "output": "/home/viani/work/generated-assets/reel/intro-bg.png",
+      "model": "sdxs-512"
+    }
+  → generate_image {
+      "prompt": "tech UI mockup, dark theme, floating holographic displays",
+      "output": "/home/viani/work/generated-assets/reel/feature-bg.png",
+      "model": "sdxl-turbo"
+    }
+  → generate_image {
+      "prompt": "thank you card, elegant typography, gold on black",
+      "output": "/home/viani/work/generated-assets/reel/outro-card.png",
+      "model": "sdxl-turbo"
+    }
+
+Step 2: Batch import into Resolve
+  → import_media {
+      "file_paths": [
+        "\\\\wsl$\\Ubuntu\\home\\viani\\work\\generated-assets\\reel\\intro-bg.png",
+        "\\\\wsl$\\Ubuntu\\home\\viani\\work\\generated-assets\\reel\\feature-bg.png",
+        "\\\\wsl$\\Ubuntu\\home\\viani\\work\\generated-assets\\reel\\outro-card.png"
+      ]
+    }
+
+Step 3: Place on timeline at appropriate positions
+  → insert_to_timeline { "clip_name": "intro-bg.png", "track_index": 1, "record_frame": 0 }
+  → insert_to_timeline { "clip_name": "feature-bg.png", "track_index": 1, "record_frame": 150 }
+  → insert_to_timeline { "clip_name": "outro-card.png", "track_index": 1, "record_frame": 450 }
+
+Step 4: Set scaling to fill frame
+  → set_clip_properties { "track_type": "video", "track_index": 1, "clip_index": 0, "properties": { "Scaling": 2 } }
+  → set_clip_properties { "track_type": "video", "track_index": 1, "clip_index": 1, "properties": { "Scaling": 2 } }
+  → set_clip_properties { "track_type": "video", "track_index": 1, "clip_index": 2, "properties": { "Scaling": 2 } }
+```
+
+## Workflow 20: Generate + Remove Background + Composite
+
+**Scenario**: Generate an image, remove its background, then overlay it as a clean element.
+
+```
+Step 1: Generate an image (Image Gen MCP)
+  → generate_image {
+      "prompt": "futuristic robot character, standing pose, white background",
+      "output": "/home/viani/work/generated-assets/robot.png",
+      "model": "sdxl-turbo"
+    }
+
+Step 2: Remove background (DaVinci Resolve MCP — AI tool)
+  → remove_background {
+      "file_path": "/home/viani/work/generated-assets/robot.png",
+      "model": "birefnet-general"
+    }
+  Returns: path to robot_nobg.png
+
+Step 3: Import and overlay in Resolve
+  → import_media { "file_paths": ["\\\\wsl$\\Ubuntu\\...\\robot_nobg.png"] }
+  → insert_to_timeline { "clip_name": "robot_nobg.png", "track_index": 2, "record_frame": 0 }
+  → set_clip_properties {
+      "track_type": "video", "track_index": 2, "clip_index": 0,
+      "properties": { "ZoomX": 50, "ZoomY": 50, "Pan": 300, "Tilt": -100 }
+    }
+```
+
+## Workflow 21: Image-to-Video Slideshow from Generated Assets
+
+**Scenario**: Generate a series of images and combine them into a slideshow video.
+
+```
+Step 1: Generate images (Image Gen MCP)
+  → generate_image { "prompt": "mountain landscape at dawn", "output": "/tmp/slides/slide-001.png", "model": "sdxl-turbo", "seed": 42 }
+  → generate_image { "prompt": "ocean waves at sunset", "output": "/tmp/slides/slide-002.png", "model": "sdxl-turbo", "seed": 43 }
+  → generate_image { "prompt": "northern lights over snow", "output": "/tmp/slides/slide-003.png", "model": "sdxl-turbo", "seed": 44 }
+
+Step 2: Create video from images (Video Editor MCP)
+  → create_video_from_images {
+      "imagePattern": "/tmp/slides/slide-%03d.png",
+      "output": "/tmp/slides/slideshow.mp4",
+      "fps": 0.5
+    }
+
+Step 3: Optionally import into Resolve for further editing
+  → import_media { "file_paths": ["\\\\wsl$\\Ubuntu\\tmp\\slides\\slideshow.mp4"] }
+  → append_to_timeline { "clip_name": "slideshow.mp4" }
 ```
